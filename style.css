@@ -1,4 +1,8 @@
 @import "tailwindcss" source(none);
+@plugin "daisyui" {
+  themes: light --default;
+  include: input, select;
+}
 @source "./App.vue";
 :root{font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#f5f7fa;color:#1f2937;--blue:#2f6fed;--navy:#1e3a5f;--safe:env(safe-area-inset-bottom,0px)}
 main{max-width:620px;margin:auto;padding:calc(20px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) calc(162px + var(--safe)) max(16px,env(safe-area-inset-left));overflow-wrap:anywhere}
@@ -18,12 +22,20 @@ small{font-size:14px}
 strong{border-top:1px solid #e2e7ef;padding-top:12px;margin-top:13px;font-size:15px}
 label,b{display:block;font-weight:650}
 label+label:not(.chip,.outlineBtn){margin-top:14px}
-input:not(.sr-only),textarea,select,.field{appearance:none;background:white;display:block;line-height:1.4;font-size:16px;font-weight:400;color:#1f2937;width:100%;min-width:0;border:1px solid #c9d2df;border-radius:9px;padding:10px;margin-top:6px;min-height:46px}
+input:not(.sr-only, .order-filter input),textarea,.field{appearance:none;background:white;display:block;line-height:1.4;font-size:16px;font-weight:400;color:#1f2937;width:100%;min-width:0;border:1px solid #c9d2df;border-radius:9px;padding:10px;margin-top:6px;min-height:46px}
 input[type=date]{padding:9px 4px}
 input::-webkit-date-and-time-value{text-align:left}
 .field{display:flex;padding:0 10px;gap:5px;color:var(--navy)}
-.field input:not(.sr-only),.field select{border:0;margin:0;padding:6px 3px;flex:1}
-.field select{appearance:auto}
+.field input:not(.sr-only){border:0;margin:0;padding:6px 3px;flex:1}
+
+.order-filter{width:100%;height:48px;margin-bottom:14px;background:white;color:#1f2937;border:1px solid #c9d2df;border-radius:9px;font-size:16px;font-weight:400;box-shadow:0 2px 6px #1e3a5f12}
+.input.order-filter{display:flex;align-items:center;gap:8px;padding-inline:12px}
+.order-filter input{flex:1;min-width:0;outline:none}
+.month-filter{position:relative}
+.month-filter svg{position:absolute;left:12px;top:14px;pointer-events:none;z-index:1}
+.month-filter select{padding-left:41px}
+.month-filter svg,.order-filter svg{color:var(--navy)}
+.order-filter:focus-within{border-color:var(--blue);outline:2px solid var(--blue);outline-offset:1px}
 section .field{box-shadow:none;margin-bottom:0}
 :focus-visible,.chip:focus-within,.outlineBtn:focus-within{outline:2px solid var(--blue)}
 .primary,.outlineBtn,.chip{padding:8px 12px}
@@ -35,6 +47,8 @@ section .field{box-shadow:none;margin-bottom:0}
 .switch button{font-size:15px;padding:3px}
 .switch button:not(.primary){color:#475569}
 .actions>*{padding:8px 4px;font-size:15px}
+.backup .row{width:100%;justify-content:flex-start;border-radius:0}
+.backup .row:focus-within{outline:2px solid var(--blue)}
 .row{justify-content:space-between;border-bottom:1px solid #e5eaf1;color:inherit;padding:10px 0;margin-bottom:6px}
 .thumb{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px}
 .remove{position:absolute;top:4px;right:4px;border-radius:50%;background:#fffffff0;color:var(--navy)}

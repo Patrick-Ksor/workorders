@@ -104,8 +104,8 @@ function photos(e,k){
 <header><button v-if="[detail,preview,photo].includes(screen)" aria-label="Back" @click="go(screen===detail?home:screen===photo?form:detail)"><ChevronLeft/></button><h1>{{screen===form&&job.id?'Edit Work Order':screen}}</h1></header>
 <section v-if="install" class="flex items-center"><span>In Safari, tap Share → Add to Home Screen for quick access.</span><button aria-label="Dismiss" @click="dismiss"><X/></button></section>
 <template v-if="screen===home">
-<div class="field"><Search/><input v-model="query" type="search" placeholder="Search building or description" aria-label="Search"></div>
-<div class="field"><CalendarDays/><select v-model="month" aria-label="Filter by month"><option value="">All months</option><option v-for="m in months" :value="m">{{new Date(m+'-01T12:00').toLocaleDateString('en-US',{month:'long',year:'numeric'})}}</option></select></div>
+<label class="input order-filter"><Search aria-hidden="true"/><input v-model="query" type="search" placeholder="Search building or description" aria-label="Search"></label>
+<div class="month-filter"><CalendarDays aria-hidden="true"/><select class="select order-filter" v-model="month" aria-label="Filter by month"><option value="">All months</option><option v-for="m in months" :value="m">{{new Date(m+'-01T12:00').toLocaleDateString('en-US',{month:'long',year:'numeric'})}}</option></select></div>
 <button v-for="o in filtered" :key="o.id" class="card" @click="view(o)">
 <div class="flex items-center gap-3"><b class="badge">{{number(o.id)}}</b><small>{{date(o.date)}}</small><ChevronRight class="ml-auto"/></div>
 <h2>{{o.place}}</h2><p class="line-clamp-2">{{o.description}}</p>
@@ -118,7 +118,7 @@ function photos(e,k){
 <section><label>Worker name<input required maxlength="50" v-model.trim="draft.name" placeholder="Your name"></label>
 <label>Next work order number<input required type="number" inputmode="numeric" :min="prefs.next" max="999999999999" v-model.number="draft.next"></label><small>Next up: {{number(draft.next)}}</small></section>
 <section><h2>Saved crew</h2><button type="button" class="row" v-for="(n,i) in draft.crew" @click="draft.crew.splice(i,1)">{{n}}<MinusCircle color="#dc2626"/></button><button type="button" @click="addName(false)"><Plus/>Add name</button></section>
-<section><h2>Backup</h2><button type="button" class="row" @click="backup"><Upload/>Export backup</button><label class="row"><Download/>Import backup<input class="sr-only" type="file" accept=".json,application/json" @change="restore"></label><small>Backups include saved work orders and photos. Export regularly in case your device clears website data.</small></section>
+<section class="backup"><h2>Backup</h2><button type="button" class="row" @click="backup"><Upload/>Export backup</button><label class="row"><Download/>Import backup<input class="sr-only" type="file" accept=".json,application/json" @change="restore"></label><small>Backups include saved work orders and photos. Export regularly in case your device clears website data.</small></section>
 <button class="primary w-full">Save</button>
 </form>
 <form v-if="screen===form" @submit.prevent="submit">
