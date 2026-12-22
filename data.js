@@ -2,6 +2,8 @@ import {openDB} from 'idb'
 const db=openDB('work-orders',1,{upgrade(d){d.createObjectStore('orders',{keyPath:'id'});d.createObjectStore('settings')}})
 export const number=n=>'WO-'+String(n).padStart(4,'0')
 export const money=n=>Number(n).toLocaleString('en-US',{style:'currency',currency:'USD'})
+export const woLabel=n=>'WO# '+String(n).padStart(4,'0')
+export const costLabel=o=>'Cost: '+(o.mode==='Flat charge'?money(o.total):o.hours+' hr + '+money(o.material)+' materials')
 export const date=d=>new Date(d+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})
 export const today=()=>new Date().toLocaleDateString('sv-SE')
 const defaults={name:'',next:1,crew:[]}
@@ -16,7 +18,7 @@ export function check(b){
  if(b?.version!==1||!validId(b.settings?.next)||(b.settings.name!==''&&!names([b.settings.name]))||!names(b.settings.crew)||!Array.isArray(b.orders))throw Error('Invalid backup.')
  const seen=new Set()
  for(const o of b.orders){
- if(!validId(o.id)||seen.has(o.id)||!names([o.worker])||!names(o.workers)||!o.workers.length||
+ if(['auth','cc'].some(k=>k in o&&!names([o[k]]))||!validId(o.id)||seen.has(o.id)||!names([o.worker])||!names(o.workers)||!o.workers.length||
  !/^\d{4}-\d\d-\d\d$/.test(o.date)||!Number.isFinite(Date.parse(o.date))||!o.place.trim()||o.place.length>100||!o.description.trim()||
  !(o.mode==='Flat charge'?amount(o.total):o.mode==='Hours + Materials'&&amount(o.hours)&&amount(o.material))||
  !['Before','After'].every(k=>Array.isArray(o[k])&&o[k].every(p=>typeof p==='string'&&p.startsWith('data:image/jpeg;base64,'))))throw Error('Invalid work order in backup.')

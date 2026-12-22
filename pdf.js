@@ -1,5 +1,5 @@
 import {PDFDocument} from 'pdf-lib'
-import {number,money,date} from './data'
+import {number,costLabel,woLabel,date} from './data'
 export async function generate(o){
  const pdf=await PDFDocument.create(),pages=[],navy='#1E3A5F',blue='#2F6FED',ink='#1F2937'
  const c=document.createElement('canvas');c.width=1530;c.height=1980
@@ -25,7 +25,9 @@ export async function generate(o){
  let y,draw
  function start(){
  draw=[];pages.push(draw)
- draw.push(()=>{rect(0,0,612,792,'white');text('WORK ORDER',36,53,25,true,navy);text(number(o.id),576,53,18,true,navy,'right');text(o.worker,36,78,13,true,ink,'left',330);text(date(o.date),576,78,12,false,ink,'right');rect(36,90,540,2,blue)})
+ draw.push(()=>{rect(0,0,612,792,'white');text('AUTH# '+(o.auth||'—'),36,52,14,true,navy,'left',185)
+ text('CC# '+(o.cc||'—'),235,52,14,true,navy,'left',171)
+ text(woLabel(o.id),576,52,16,true,navy,'right',155);text(o.worker,36,78,13,true,ink,'left',330);text(date(o.date),576,78,12,false,ink,'right');rect(36,90,540,2,blue)})
  y=109
  }
  function block(h,fn){
@@ -46,8 +48,7 @@ export async function generate(o){
  for(const line of lines(o.description,539,12))block(16,t=>text(line,36,t+12))
  block(61,t=>{
  rect(36,t+13,540,42,'#E7F0FF')
- if(o.mode==='Flat charge')text('Total Charge: '+money(o.total),49,t+40,16,true,navy)
- else{ text('Total Hours: '+o.hours,49,t+40,13,true,navy);text('Total Material: '+money(o.material),562,t+40,13,true,navy,'right')}
+ text(costLabel(o),49,t+40,16,true,navy,'left',514)
  })
  for(const k of ['Before','After']){
  for(let i=0;i<o[k].length;i+=2){
