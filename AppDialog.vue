@@ -51,9 +51,9 @@ defineExpose({ open })
         <input v-model="name" autofocus maxlength="50" placeholder="Enter a name" />
       </label>
       <div class="buttons">
-        <button v-if="options.action" type="button" class="outlineBtn" :autofocus="!options.prompt"
+        <button v-if="options.action" type="button" class="btn lined" :autofocus="!options.prompt"
           @click="finish(false)">{{ options.cancel || 'Cancel' }}</button>
-        <button type="submit" class="primary" :class="{ destructive: options.danger }"
+        <button type="submit" class="btn primary" :class="{ destructive: options.danger }"
           :disabled="options.prompt && !name.trim()">{{ options.action || 'OK' }}</button>
       </div>
     </form>
@@ -61,13 +61,16 @@ defineExpose({ open })
 </template>
 
 <style scoped>
-dialog{margin:auto;width:min(400px,calc(100% - 32px));max-height:90dvh;padding:22px;background:white;color:#1f2937;border:0;border-radius:18px;box-shadow:0 20px 60px #10264838;overflow-wrap:anywhere}
-dialog::backdrop{background:#10243d80;backdrop-filter:blur(3px)}
-.symbol{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;color:var(--blue);background:#edf4ff;margin-bottom:14px}
-.warning{color:#be2733;background:#fff0ef}
-label{margin-top:14px}
-.buttons{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
-.buttons button{flex:1 1 110px;padding:10px 6px}
-.destructive{background:#c32632;color:white}
+dialog{margin:auto;width:min(400px,calc(100% - 32px));max-height:90dvh;padding:24px 20px 20px;background:white;color:var(--ink);border:0;border-radius:3px;overflow-wrap:anywhere}
+form{display:block}
+dialog::backdrop{background:#13222eb3}
+.symbol{color:var(--tape);margin-bottom:10px}
+.symbol svg{width:32px;height:32px}
+.warning{color:var(--red)}
+p{margin-top:6px}
+label{margin-top:18px}
+.buttons{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap}
+.buttons button{flex:1 1 130px;width:auto}
+.btn.destructive{background:var(--red)}
 button:disabled{opacity:.5;cursor:default}
 </style>
